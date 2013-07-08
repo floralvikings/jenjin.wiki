@@ -28,6 +28,8 @@ To create this functionality, we will be taking the following steps:
 
 I'll be using the same directory structure as the other projects in this repository, like so:
 * *Project Root*
+	* build.gradle
+	* settings.gradle
 	* downloadServer
 		* build.gradle
 		* src

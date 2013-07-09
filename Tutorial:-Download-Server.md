@@ -241,9 +241,9 @@ Now if the DownloadClient receives either a FileMessage or FileListMessage it wi
 			try
 			{
 				Thread.sleep(1);
-			} catch (InterruptedException e)
+			} catch (InterruptedException ignored)
 			{
-				LOGGER.log(Level.INFO, "Interrupted", e);
+
 			}
 	}
 
@@ -259,9 +259,9 @@ Now if the DownloadClient receives either a FileMessage or FileListMessage it wi
 			try
 			{
 				Thread.sleep(1);
-			} catch (InterruptedException e)
+			} catch (InterruptedException ignored)
 			{
-				LOGGER.log(Level.INFO, "Interrupted", e);
+				
 			}
 	}
 ```

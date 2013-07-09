@@ -36,4 +36,18 @@ public class FileRequest extends BaseMessage
 }
 ```
 
+each BaseMessage implementation must have a unique ```short``` as an identifier.  This must be different from the ID of any other BaseMessage class.  This is set in the superclass constructor, which must be called in the constructor of the class.
+
+```java
+public class FileRequest extends BaseMessage
+{
+	public static final short ID = 100;
+
+	public FileRequest()
+	{
+		super(ID);
+	}
+}
+```
+
 

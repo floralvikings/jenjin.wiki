@@ -265,3 +265,5 @@ Now if the DownloadClient receives either a FileMessage or FileListMessage it wi
 			}
 	}
 ```
+
+There we go!  That's all we need for the DownloadClient.  It could be cut even shorter, but I decided that I wanted the ```requestFileList``` and the ```requestNeededFiles``` methods to be blocking, so that after calling them the client will be guaranteed to have the file list and necessary files after the respective methods are called.

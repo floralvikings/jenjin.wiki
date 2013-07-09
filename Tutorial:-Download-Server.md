@@ -96,3 +96,5 @@ public class FileListMessage extends BaseMessage
 }
 ```
 
+Notice that the Jenjin IO streams are capable of sending String arrays; just pass them to the superclass!  For this class, we're passing an array of Strings for the file names, and another for the MD5 hashes.  The filename at a given index of the FILE_LIST array will have the hash at the same index of the MD5_HASH_LIST array.
+

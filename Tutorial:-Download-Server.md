@@ -183,6 +183,7 @@ And this one processes a FileMessage from the server, writing to the file on the
 		File newFile = new File(fileName);
 		// Create directories, if needed
 		File parent = newFile.getParentFile();
+		if (parent != null) parent.mkdirs();
 		// Delete the file if it already exists
 		if (newFile.exists())
 			if (!newFile.delete())

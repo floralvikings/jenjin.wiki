@@ -28,7 +28,10 @@ So! Let's get started.
 
 First we need to define what messages will be needed.  The client will need to request specific files from the server, so that needs a class.  We'll call it FileRequest.  The client will have to request the list of files from the server, so we'll make a class for that; let's call it FileListMessage.  Finally, we'll need a class to send files from the server to the client; it will be called FileMessage.
 
-So, as a quick recap, we have FileRequest, FileListMessage, and FileMessage.  Let's take a look at the implementation for each, starting with FileRequest.
+So, as a quick recap, we have FileRequest, FileListMessage, and FileMessage.  
+
+#### FileRequest
+Let's take a look at the implementation for each, starting with FileRequest.
 
 ```java
 import com.jenjinstudios.io.BaseMessage;
@@ -38,7 +41,7 @@ public class FileRequest extends BaseMessage
 }
 ```
 
-each BaseMessage implementation must have a unique ```short``` as an identifier.  This must be different from the ID of any other BaseMessage class.  This is set in the superclass constructor, which must be called in the constructor of the class.
+Each BaseMessage implementation must have a unique ```short``` as an identifier.  This must be different from the ID of any other BaseMessage class.  This is set in the superclass constructor, which must be called in the constructor of the class.
 
 ```java
 import com.jenjinstudios.io.BaseMessage;
@@ -70,4 +73,6 @@ public class FileRequest extends BaseMessage
 	}
 }
 ```
+
+Next 
 

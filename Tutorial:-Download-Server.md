@@ -124,4 +124,13 @@ public class FileMessage extends BaseMessage
 
 For this class, ```FILENAME``` indicates the name of the file (duh...) and the ```byte``` array ```BYTES``` contains the raw bytes of said file.  Again, the IO streams built into the Jenjin can handle an array of bytes.  Currently, the IO streams can handle any primitive, as well as Strings, String arrays, and byte arrays.
 
+And that's it for the BaseMessage implementations!  With less than 100 lines, we were able to create three new implementations of the class, that will be automatically registered with the Jenjin IO streams and capable of being sent by Client and Server alike.
+
 #### DownloadClient
+
+So, since we've finished the BaseMessage implementations, let's move on to the DownloadClient class itself.  First we need to extend ```Client```:
+```java
+public class DownloadClient extends Client
+{
+}
+```

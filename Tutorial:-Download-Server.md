@@ -30,6 +30,8 @@ First we need to define what messages will be needed.  The client will need to r
 
 So, as a quick recap, we have FileRequest, FileListMessage, and FileMessage.  
 
+### Client
+
 #### FileRequest
 Let's take a look at the implementation for each, starting with FileRequest.
 
@@ -98,3 +100,28 @@ public class FileListMessage extends BaseMessage
 
 Notice that the Jenjin IO streams are capable of sending String arrays; just pass them to the superclass!  For this class, we're passing an array of Strings for the file names, and another for the MD5 hashes.  The filename at a given index of the ```FILE_LIST``` array will have the hash at the same index of the ```MD5_HASH_LIST``` array.
 
+#### FileMessage
+
+Now that we've got a small introduction into creating BaseMessage implementations, let's look at the FileMessage class.
+
+```java
+import com.jenjinstudios.io.BaseMessage;
+
+public class FileMessage extends BaseMessage
+{
+	public static final short ID = 8;
+	public final String FILENAME;
+	public final byte[] BYTES;
+
+	public FileMessage(String filename, byte[] fileBytes)
+	{
+		super(ID, filename, fileBytes);
+		FILENAME = filename;
+		BYTES = fileBytes;
+	}
+}
+```
+
+For this class, ```FILENAME``` indicates the name of the file (duh...) and the ```byte``` array ```BYTES``` contains the raw bytes of said file.  Again, the IO streams built into the Jenjin can handle an array of bytes.  Currently, the IO streams can handle any primitive, as well as Strings, String arrays, and byte arrays.
+
+#### DownloadClient

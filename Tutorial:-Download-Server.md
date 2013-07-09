@@ -31,6 +31,8 @@ First we need to define what messages will be needed.  The client will need to r
 So, as a quick recap, we have FileRequest, FileListMessage, and FileMessage.  Let's take a look at the implementation for each, starting with FileRequest.
 
 ```java
+import com.jenjinstudios.io.BaseMessage;
+
 public class FileRequest extends BaseMessage
 {
 }
@@ -39,6 +41,8 @@ public class FileRequest extends BaseMessage
 each BaseMessage implementation must have a unique ```short``` as an identifier.  This must be different from the ID of any other BaseMessage class.  This is set in the superclass constructor, which must be called in the constructor of the class.
 
 ```java
+import com.jenjinstudios.io.BaseMessage;
+
 public class FileRequest extends BaseMessage
 {
 	public static final short ID = 100;
@@ -49,5 +53,21 @@ public class FileRequest extends BaseMessage
 	}
 }
 ```
+Now, the FileRequest class must have a way to specify which file is requested.  The Jenjin IO stream implementation allows for efficient sending of Strings, so we'll use one and specify the file name.  The superclass constructor takes a VarArgs argument after the ID, so we'll just pass it to the super class and let it take care of the dirty work.
 
+```java
+import com.jenjinstudios.io.BaseMessage;
+
+public class FileRequest extends BaseMessage
+{
+	public static final short ID = 100;
+	public final String fileName;
+
+	public FileRequest(String fileName)
+	{
+		super(ID, fileName);
+		this.fileName = fileName;
+	}
+}
+```
 

@@ -131,6 +131,7 @@ And that's it for the BaseMessage implementations!  With less than 100 lines, we
 So, since we've finished the BaseMessage implementations, let's move on to the DownloadClient class itself.  First we need to extend ```Client```:
 ```java
 import com.jenjinstudios.jgcf.Client;
+import com.jenjinstudios.clientutil.file.FileUtil;
 
 public class DownloadClient extends Client
 {
@@ -138,7 +139,7 @@ public class DownloadClient extends Client
 	private int numReceivedFiles;
 	/** Flags whether the client has received files. */
 	private boolean receivedAllFiles;
-	/** Flags whether the file list has been received. */
+	/** Flags whether the file list has been received. Volatile to be thread safe.*/
 	private volatile boolean hasReceivedFileList;
 	/** The FileListMessage sent by the server, if any. */
 	private ArrayList<String> fileList;
@@ -151,4 +152,24 @@ public class DownloadClient extends Client
 ```
 Next, we'll add a couple of methods to handle message processing.
 ```java
+	protected void processFileListMessage(FileListMessage message)
+	{
+		// We only want to process the file list once.
+		if (fileList != null)
+			return;
+		// Initialize the file list.
+		fileList = new ArrayList<>();
+		String[] files = message.FILE_LIST;
+		String[] hashes = message.MD5_HASH_LIST;
+		// Iterate through the files and check if the hash for the client side file is correct.
+		for (int i = 0; i < files.length; i++)
+		{
+			String currentFileName = files[i];
+			File currentFile = new File(currentFileName);
+			String currentHash = hashes[i];
+			// Check to see if the file doesn't exist, and if it does, make sure the checksum is correct
+			if (!currentFile.exists() || !FileUtil.getMD5Checksum(currentFile).equals(currentHash)) // FileUtil located in the jgcf library.
+				fileList.add(currentFile.getPath());
+		}
+	}
 ```

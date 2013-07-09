@@ -150,7 +150,7 @@ public class DownloadClient extends Client
 	}
 }
 ```
-Next, we'll add a couple of methods to handle message processing.
+Next, we'll add a couple of methods to handle message processing.  This one handles checking whether files in a FileListMessage exist, and whether their checksum is correct.
 ```java
 	protected void processFileListMessage(FileListMessage message)
 	{
@@ -172,5 +172,33 @@ Next, we'll add a couple of methods to handle message processing.
 			if (!currentFile.exists() || !FileUtil.getMD5Checksum(currentFile).equals(currentHash))
 				fileList.add(currentFile.getPath());
 		}
+	}
+```
+And this one processes a FileMessage from the server, writing to the file on the client side.
+```java
+	protected void processFileMessage(FileMessage message) throws IOException
+	{
+		// Get the file name from the message
+		String fileName = message.FILENAME;
+		File newFile = new File(fileName);
+		// Create directories, if needed
+		File parent = newFile.getParentFile();
+		if (parent != null && parent.mkdirs())
+			LOGGER.log(Level.FINER, "Creating new directory for {0}", fileName);
+		// Delete the file if it already exists
+		if (newFile.exists())
+			if (!newFile.delete())
+				throw new IOException("Unable to delete file: " + fileName);
+		// Try and create the new file
+		if (!newFile.createNewFile())
+			throw new IOException("Error creating new file: " + fileName);
+		// Write the bytes from the message into the file.
+		FileOutputStream outputStream = new FileOutputStream(newFile);
+		outputStream.write(message.BYTES);
+		outputStream.close();
+		// increment the number of received files.
+		numReceivedFiles++;
+		if (numReceivedFiles == fileList.size() - 1)
+			receivedAllFiles = true;
 	}
 ```

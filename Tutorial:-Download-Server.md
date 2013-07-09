@@ -134,6 +134,15 @@ import com.jenjinstudios.jgcf.Client;
 
 public class DownloadClient extends Client
 {
+	/** Counts the number of files downloaded. */
+	private int numReceivedFiles;
+	/** Flags whether the client has received files. */
+	private boolean receivedAllFiles;
+	/** Flags whether the file list has been received. */
+	private volatile boolean hasReceivedFileList;
+	/** The FileListMessage sent by the server, if any. */
+	private ArrayList<String> fileList;
+
 	public DownloadClient(String address, int port)
 	{
 		super(address, port);
@@ -142,48 +151,4 @@ public class DownloadClient extends Client
 ```
 Next, we'll add a couple of methods to handle message processing.
 ```java
-	protected void processFileMessage(FileMessage message) throws IOException
-	{
-		String fileName = message.FILENAME;
-		File newFile = new File(fileName);
-		// Create directories for the parent file
-		File parent = newFile.getParentFile();
-		if (parent != null && parent.mkdirs())
-			LOGGER.log(Level.FINER, "Creating new directory for {0}", fileName);
-		// Delete the file if it already exists
-		if (newFile.exists())
-			if (!newFile.delete())
-				throw new IOException("Unable to delete file: " + fileName);
-		// Try and create the new file
-		if (!newFile.createNewFile())
-			throw new IOException("Error creating new file: " + fileName);
-		// Output the message bytes to the file.
-		FileOutputStream outputStream = new FileOutputStream(newFile);
-		outputStream.write(message.BYTES);
-		outputStream.close();
-		numReceivedFiles++;
-		if (numReceivedFiles == fileList.size() - 1)
-			receivedAllFiles = true;
-	}
-
-	protected void processFileListMessage(FileListMessage message)
-	{
-		if (fileList != null)
-			return;
-
-		fileList = new ArrayList<>();
-		String[] files = message.FILE_LIST;
-		String[] hashes = message.MD5_HASH_LIST;
-
-
-		for (int i = 0; i < files.length; i++)
-		{
-			String currentFileName = files[i];
-			File currentFile = new File(currentFileName);
-			String currentHash = hashes[i];
-			// Check to see if the file doesn't exist, and if it does, make sure the checksum is correct
-			if (!currentFile.exists() || !FileUtil.getMD5Checksum(currentFile).equals(currentHash))
-				fileList.add(currentFile.getPath());
-		}
-	}
 ```

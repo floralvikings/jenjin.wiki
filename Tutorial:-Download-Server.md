@@ -7,7 +7,7 @@ This server will have a small set of requirements, including the following:
 3. Send list of files to client
 4. Send files requested by client.
 
-This will require creating a new Executable Message class, two new BaseMessage classes, and implementing a new Server class.  (These classes are already in the master branch of this repository, but we'll be reimplementing them here.)  Notice that this will require no new implementation of the Client class; by including the two new BaseMessage extensions in the client JAR, we will be be extending the client.
+This will require creating a new Executable Message class, three new BaseMessage classes, a new Server class, and a new Client class.  This may sound daunting at first, but as you will see the Jenjin framework makes this rather easy.
 
 Two new projects will be created, one for the client, and one for the server.  You'll need to build the Jenjin from the master branch and add the jgcf-1.1.*.jar to the client and server project dependencies, and add jgsf-1.1.*.jar to the server project dependencies.
 
@@ -15,16 +15,14 @@ Two new projects will be created, one for the client, and one for the server.  Y
 
 To create this functionality, we will be taking the following steps:
 
-1. Implement DownloadServer class
-	* This needs to be implemented so that we can make a list of resource files, and their MD5 hashes. 
-2. Implement FileListMessage class
-	* This class must be implemented to communicate the file list between the client and server.
-3. Implement FileMessage class
-	* This class must be implemented to send files to the client.
-4. Implement the FileRequest class
-	* This class must be implemented to request files from the server.
-5. Implement the ExecutableFileRequest class
-	* This class must be implemented so that the server knows what to do with all these messages!
+1. Implement the client
+	* It may sound backwards, but since the client is usually simpler than the server, creating it first will give us a better set of requirements for the server.
+	1. Implement the three BaseMessage classes.
+	2. Implement the DownloadClient class.
+2. Implement the Server
+	* Once the client is finished, the server's requirements will be crystal clear.  
+	1. Implement the ExecutableFileRequest class.
+	2. Implement the DownloadServer class.
 
 I'll be using the same directory structure as the other projects in this repository, like so:
 * *Project Root*
@@ -53,3 +51,4 @@ I'll be using the same directory structure as the other projects in this reposit
 								* FileRequest.java
 
 This file structure actually already exists in the repository, so you can check it out for reference.
+

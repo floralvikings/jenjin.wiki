@@ -168,7 +168,8 @@ Next, we'll add a couple of methods to handle message processing.
 			File currentFile = new File(currentFileName);
 			String currentHash = hashes[i];
 			// Check to see if the file doesn't exist, and if it does, make sure the checksum is correct
-			if (!currentFile.exists() || !FileUtil.getMD5Checksum(currentFile).equals(currentHash)) // FileUtil located in the jgcf library.
+ 			// FileUtil located in the jgcf library.
+			if (!currentFile.exists() || !FileUtil.getMD5Checksum(currentFile).equals(currentHash))
 				fileList.add(currentFile.getPath());
 		}
 	}

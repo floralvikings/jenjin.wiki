@@ -74,5 +74,25 @@ public class FileRequest extends BaseMessage
 }
 ```
 
-Next 
+#### FileListMessage
+
+The FileListMessage class is much the same as the FileRequest class.  Remember, it needs to send an array of file names, and the MD5 hash of each files. See if you can figure out how it works!
+
+```java
+import com.jenjinstudios.io.BaseMessage;
+
+public class FileListMessage extends BaseMessage
+{
+	public static final short ID = 101;
+	public final String[] FILE_LIST;
+	public final String[] MD5_HASH_LIST;
+
+	public FileListMessage(String[] fileList, String[] hashes)
+	{
+		super(ID, fileList, hashes);
+		this.FILE_LIST = fileList;
+		this.MD5_HASH_LIST = hashes;
+	}
+}
+```
 

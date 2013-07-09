@@ -201,3 +201,20 @@ And this one processes a FileMessage from the server, writing to the file on the
 			receivedAllFiles = true;
 	}
 ```
+
+Now the client has methods for handling messages, but how are those methods called?  To make sure the messages get sent to the right methods, we will override the ```Client.processMessage``` method.
+```java
+	@Override
+	public void processMessage(Object message) throws IOException
+	{
+		if (message instanceof FileMessage)
+		{
+			processFileMessage((FileMessage) message);
+		} else if (message instanceof FileListMessage)
+		{
+			processFileListMessage((FileListMessage) message);
+			hasReceivedFileList = true;
+		} else
+			super.processMessage(message);
+	}
+```

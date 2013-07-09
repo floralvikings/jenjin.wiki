@@ -24,31 +24,16 @@ To create this functionality, we will be taking the following steps:
 	1. Implement the ExecutableFileRequest class.
 	2. Implement the DownloadServer class.
 
-I'll be using the same directory structure as the other projects in this repository, like so:
-* *Project Root*
-	* build.gradle
-	* settings.gradle
-	* downloadServer
-		* build.gradle
-		* src
-			* main
-				* java
-					* com
-						* jenjinstudios
-							* downloadserver
-								* DownloadServer.java
-								* ExecutableFileRequst.java
-	* downloadClient
-		* build.gradle
-		* src
-			* main
-				* java
-					* com
-						* jenjinstudios
-							* downloadclient
-								* FileMessage.java
-								* FileListMessage.java
-								* FileRequest.java
+So! Let's get started.
 
-This file structure actually already exists in the repository, so you can check it out for reference.
+First we need to define what messages will be needed.  The client will need to request specific files from the server, so that needs a class.  We'll call it FileRequest.  The client will have to request the list of files from the server, so we'll make a class for that; let's call it FileListMessage.  Finally, we'll need a class to send files from the server to the client; it will be called FileMessage.
+
+So, as a quick recap, we have FileRequest, FileListMessage, and FileMessage.  Let's take a look at the implementation for each, starting with FileRequest.
+
+```java
+public class FileRequest extends BaseMessage
+{
+}
+```
+
 

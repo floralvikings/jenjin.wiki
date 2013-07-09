@@ -218,3 +218,50 @@ Now the client has methods for handling messages, but how are those methods call
 			super.processMessage(message);
 	}
 ```
+
+Now if the DownloadClient receives either a FileMessage or FileListMessage it will process them properly.  Finally, we add a pair of methods used to send messages to the server, and accessor methods for ```fileList``` and ```receivedAllFiles```.
+```java
+	public boolean hasReceivedAllFiles()
+	{
+		return receivedAllFiles;
+	}
+
+	public ArrayList<String> getFileList()
+	{
+		return fileList;
+	}
+
+	public final void requestFileList()
+	{
+		// queueMessage is called to add a message to the "outgoing" messages of the client.
+		// To request the file list, we simply send a FileRequest with an empty file name.
+		queueMessage(new FileRequest(""));
+		// This little loop stalls the thread until the file list has been received.
+		while (!hasReceivedFileList)
+			try
+			{
+				Thread.sleep(1);
+			} catch (InterruptedException e)
+			{
+				LOGGER.log(Level.INFO, "Interrupted", e);
+			}
+	}
+
+	public final void requestNeededFiles()
+	{
+		if (fileList == null)
+			return;
+		// queueMessage is called to add a message to the "outgoing" messages of the client.
+		for (String fileName : fileList)
+			queueMessage(new FileRequest(fileName));
+		// This little loop blocks the thread until all needed files have been received.
+		while (!receivedAllFiles)
+			try
+			{
+				Thread.sleep(1);
+			} catch (InterruptedException e)
+			{
+				LOGGER.log(Level.INFO, "Interrupted", e);
+			}
+	}
+```

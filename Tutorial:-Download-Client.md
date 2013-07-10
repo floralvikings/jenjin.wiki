@@ -1,36 +1,22 @@
-In this tutorial, we will implement a download server using the Jenjin.
+In this tutorial, we will implement a download client using the Jenjin.  It may sound backwards, but since the client is usually simpler than the server, creating it first will give us a better set of requirements for the server.  The second part of this tutorial, the Download Server, is coming soon!
 
-This server will have a small set of requirements, including the following:
+This client will have a small set of requirements, including the following:
 
-1. Create a list of files in a resources directory
-2. Create a list of MD5 hashes corresponding to said files
-3. Send list of files to client
-4. Send files requested by client.
+1. Request a list of files from the server.
+2. Parse file list to find outdated or missing files.
+3. Request necessary files from the server.
 
-This will require creating a new Executable Message class, three new BaseMessage classes, a new Server class, and a new Client class.  This may sound daunting at first, but as you will see the Jenjin framework makes this rather easy.
-
-Two new projects will be created, one for the client, and one for the server.  You'll need to build the Jenjin from the master branch and add the jgcf-1.1.*.jar to the client and server project dependencies, and add jgsf-1.1.*.jar to the server project dependencies.
-
-**Note:** We will be building these projects using Gradle; the Gradle Wrapper is included in the master branch of this repository, and no knowledge of how Gradle works or Gradle installation will be required.  However, I absolutely recommend Gradle and you can start learning about it here: http://www.gradle.org/  You can use the build.gradle files in this repository as an example for these tutorials.
-
+This will require creating three new BaseMessage classes and a new Client class.  This may sound daunting at first, but as you will see the Jenjin framework makes this rather easy.
 To create this functionality, we will be taking the following steps:
 
-1. Implement the client
-	* It may sound backwards, but since the client is usually simpler than the server, creating it first will give us a better set of requirements for the server.
-	1. Implement the three BaseMessage classes.
-	2. Implement the DownloadClient class.
-2. Implement the Server
-	* Once the client is finished, the server's requirements will be crystal clear.  
-	1. Implement the ExecutableFileRequest class.
-	2. Implement the DownloadServer class.
+1. Implement the three BaseMessage classes.
+2. Implement the DownloadClient class.
 
 So! Let's get started.
 
 First we need to define what messages will be needed.  The client will need to request specific files from the server, so that needs a class.  We'll call it FileRequest.  The client will have to request the list of files from the server, so we'll make a class for that; let's call it FileListMessage.  Finally, we'll need a class to send files from the server to the client; it will be called FileMessage.
 
 So, as a quick recap, we have FileRequest, FileListMessage, and FileMessage.  
-
-### Client
 
 #### FileRequest
 Let's take a look at the implementation for each, starting with FileRequest.

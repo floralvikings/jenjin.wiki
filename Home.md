@@ -3,8 +3,8 @@ Welcome to the Jenjin wiki!
 ###Table of Contents:
 #### Getting Started (Coming soon!)
 #### Tutorials
-1. Setting up
-2. [DownloadClient](https://github.com/floralvikings/jenjin/wiki/Tutorial:-Download-Server)
+1. [Setting up](https://github.com/floralvikings/jenjin/wiki/Tutorial:-Setting-Up)
+2. [DownloadClient](https://github.com/floralvikings/jenjin/wiki/Tutorial:-Download-Client)
 3. DownloadServer
 4. ChatClient (Coming soon!)
 5. ChatServer (Coming soon!)

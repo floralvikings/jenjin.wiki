@@ -1,5 +1,5 @@
 #### Dependencies
-Jenjin Project (jgcf)
+jgcf.jar (Jenjin project)
 
 - - -
 In this tutorial, we will implement a download client using the Jenjin.  It may sound backwards, but since the client is usually simpler than the server, creating it first will give us a better set of requirements for the server.  The second part of this tutorial, the Download Server, is coming soon!

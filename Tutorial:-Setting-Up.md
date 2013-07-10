@@ -1,0 +1,3 @@
+Before you can do any of the tutorials, you will need to clone and build the Jenjin repository, and make sure to add appropriate dependencies to your projects as you work on the tutorials.
+
+These tutorials assume a working knowledge of Java, as well as how to set up a project in the IDE of your choice or using Ant, Maven or Gradle.  Tutorials on how to do this may be added at a later date, but for now if you can't do this on your own, you'll definitely need to do a little research.

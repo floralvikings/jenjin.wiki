@@ -18,7 +18,7 @@ To implement this program, we will need a new implementation of the Server class
 
 #### DownloadServer
 
-This class must first implement ```Server```.  Because we will not be using a special implementation of ClientHandler, the we will extend Server<ClientHandler> to simplify the coding process.
+This class must first implement ```Server```.  Because we will not be using a special implementation of ClientHandler, the we will extend Server<ClientHandler> to simplify the coding process.  We'll have to specify a UPS (updates-per-second) and port number on which the server will listen.  The constructor will take a string specifying the location of the files to be sent to the client.  Finally, we need to define an Array for the Files, and their hashes.
 
 ```java
 import com.jenjinstudios.clientutil.file.FileUtil;
@@ -49,7 +49,6 @@ public class DownloadServer extends Server<ClientHandler>
 		// Get the root resources directory.
 		rootDirectory = clientFileDirectory;
 		File rootFile = new File(rootDirectory);
-		String path = rootFile.getAbsolutePath();
 		// Get the contents of the specified directory and sub-directories.
 		TreeSet<File> fileList = FileUtil.getContentsRecursive(rootFile);
 		// Convert the Set to an array of Files

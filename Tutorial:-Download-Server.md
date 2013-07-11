@@ -163,3 +163,23 @@ public class ExecutableFileRequest extends ExecutableMessage
 	}
 }
 ```
+
+- - -
+
+And that's it!  To see this client and server in action, create a main class and place in the following code:
+
+```java
+downloadServer = new DownloadServer("resources/");
+downloadServer.blockingStart();
+
+client = new DownloadClient("localhost", DownloadServer.PORT);
+client.blockingStart();
+// This method is designed to block until the file list has been received.
+client.requestFileList();
+// This method is designed to block until all needed files have been downloaded.
+client.requestNeededFiles();
+client.shutdown();
+downloadServer.shutdown();
+```
+
+This will make a client and server; the server looks in the "resources/" directory for any files.  The client then requests these files, and downloads any that are needed to the root working directory.  This may seem trivial - it simply moves files up one directory.  But remember, any client could connect to the running server and get the same results.

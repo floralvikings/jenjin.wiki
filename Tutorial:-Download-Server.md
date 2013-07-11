@@ -77,3 +77,86 @@ public class DownloadServer extends Server<ClientHandler>
 	}
 }
 ```
+
+#### ExecutableFileRequest
+
+Now, in order to tell the server what the hell to actually do when things are requested!  When the client requests a file, it sends a FileMessage with a string specifying the file name.  IF the client wants the list of files and hashes, it sends the same type of message with an empty string.
+
+In order for the ExecutableMessage to be properly invoked, it must implement a constructor with the parameters ```ClientHandler``` and ```BaseMessage```.  This allows the reflective message selection process to automatically register and invoke the message when a message is received.
+```java
+public class ExecutableFileRequest extends ExecutableMessage
+{
+	/** The client handler which created this executable message. */
+	private final ClientHandler clientHandler;
+	/** The server which will execute this message. */
+	private final DownloadServer server;
+	/** The message sent by the client. */
+	private final FileRequest message;
+	/** The requested file. */
+	private final String requestedFile;
+
+	public ExecutableFileRequest(ClientHandler clientHandler, FileRequest message)
+	{
+		super(clientHandler, message);
+		this.message = message;
+		this.clientHandler = clientHandler;
+		this.server = (DownloadServer) clientHandler.getServer();
+		requestedFile = this.message.fileName;
+	}
+}
+```
+
+To process messages, we have to implement ExecutableMessage, and override it's ```runSynced``` and ```runASync``` methods.  Since the server is reading from files, it's probably a good idea to make access to them synchronized and thread safe.  This can be easily done in the ```runSynced``` method, like so:
+
+```java
+public class ExecutableFileRequest extends ExecutableMessage
+{
+	/** The client handler which created this executable message. */
+	private final ClientHandler clientHandler;
+	/** The server which will execute this message. */
+	private final DownloadServer server;
+	/** The message sent by the client. */
+	private final FileRequest message;
+	/** The requested file. */
+	private final String requestedFile;
+
+	public ExecutableFileRequest(ClientHandler clientHandler, FileRequest message)
+	{
+		super(clientHandler, message);
+		this.message = message;
+		this.clientHandler = clientHandler;
+		this.server = (DownloadServer) clientHandler.getServer();
+		requestedFile = this.message.fileName;
+	}
+
+	public void runSynced()
+	{
+		if (requestedFile.equals(""))
+		{
+			// If the file message is requesting a blank string, it means to send a file list.
+			clientHandler.queueMessage(new FileListMessage(server.getFileListArray(), server.getFileHashArray()));
+		} else
+		{
+			// We have to append the server's root directory to the beginning of the requested file name
+			String fileName = server.getRootDirectory() + message.fileName;
+			try
+			{
+				// This grabs the bytes from the file
+				byte[] bytes = FileUtil.getFileBytes(new File(fileName));
+				// Makes the message
+				FileMessage fileMessage = new FileMessage(requestedFile, bytes);
+				// And adds it to the client handler's "outgoing" queue.
+				clientHandler.queueMessage(fileMessage);
+			} catch (IOException e)
+			{
+				// Client requested invalid file.  Ignore.
+			}
+		}
+	}
+
+	public void runASync()
+	{
+
+	}
+}
+```

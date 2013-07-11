@@ -2,7 +2,7 @@
 jgcf.jar (Jenjin project)
 
 - - -
-In this tutorial, we will implement a download client using the Jenjin.  It may sound backwards, but since the client is usually simpler than the server, creating it first will give us a better set of requirements for the server.  The second part of this tutorial, the Download Server, is coming soon!
+In this tutorial, we will implement a download client using the Jenjin.  It may sound backwards, but since the client is usually simpler than the server, creating it first will give us a better set of requirements for the server.
 
 This client will have a small set of requirements, including the following:
 
@@ -234,3 +234,7 @@ Now if the DownloadClient receives either a FileMessage or FileListMessage it wi
 ```
 
 There we go!  That's all we need for the DownloadClient.  It could be cut even shorter, but I decided that I wanted the ```requestFileList``` and the ```requestNeededFiles``` methods to be blocking, so that after calling them the client will be guaranteed to have the file list and necessary files after the respective methods are called.
+
+- - -
+
+Part two of this tutorial, wherein we will create the server to complement our client, is located [here](https://github.com/floralvikings/jenjin/wiki/Tutorial:-Download-Server)

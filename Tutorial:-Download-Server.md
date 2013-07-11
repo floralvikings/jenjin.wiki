@@ -134,7 +134,10 @@ public class ExecutableFileRequest extends ExecutableMessage
 		if (requestedFile.equals(""))
 		{
 			// If the file message is requesting a blank string, it means to send a file list.
-			clientHandler.queueMessage(new FileListMessage(server.getFileListArray(), server.getFileHashArray()));
+			String[] fileArray = server.getFileListArray();
+			String[] hashArray = server.getFileHashArray();
+			FileListMessage listMessage = new FileListMessage(fileArray, hashArray);
+			clientHandler.queueMessage(listMessage);
 		} else
 		{
 			// We have to append the server's root directory to the beginning of the requested file name

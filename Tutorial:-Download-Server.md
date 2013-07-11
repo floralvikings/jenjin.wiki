@@ -1,8 +1,6 @@
 #### Dependencies
-Download Client project (See [Tutorial: Download Client](https://github.com/floralvikings/jenjin/wiki/Tutorial:-Download-Client)
-
+Download Client project (See [Tutorial: Download Client](https://github.com/floralvikings/jenjin/wiki/Tutorial:-Download-Client))
 jgsf.jar (Jenjin project)
-
 jgcf.jar (Jenjin project)
 
 - - -

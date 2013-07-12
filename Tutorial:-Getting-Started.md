@@ -45,3 +45,5 @@ public class RequestSomethingMessage extends BaseMessage
 	}
 }
 ```
+
+It's important to note that each BaseMessage subclass must exist in the Server classpath as well as the Client.  The easiest way to do this is include the Client project as a dependency for the Server project.

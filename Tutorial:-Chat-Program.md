@@ -1,5 +1,111 @@
-For our first tutorial, we'll be creating a chat program.  First, we'll define the requirements, then we'll create the client.  Finally, we'll create the server, and see how it works!
+For our first tutorial, we'll be creating a chat program.  First, we'll define the requirements, then we'll create the client.  Finally, we'll create the server.
 
-### Requirements
-### Client
-### Server
+## Requirements
+First, we'll establish a set of requirements for the client.  After we've established those, we'll set up the requirements for the server.
+
+#### Client Requirements
+1. Connect to server.
+2. Send username to server.
+3. Send chat messages to server.
+4. Receive chat broadcasts from server.
+5. Allow users to input chat messages.
+6. Display chat messages to user.
+
+#### Server requirements
+1. Listen for client connections.
+2. Assign usernames to clients as they are sent.
+3. Receive chat messages from clients, and broadcast them to all connected clients.
+
+## Setting up your projects
+These tutorials are all built and run using Java 7, so you'll need to upgrade if you haven't yet.  If you'd prefer to use Java 6, it's easy to change the code to Java 6 standards, which we'll discuss at the end of this tutorial.
+
+Since the Jenjin uses Gradle, we'll build this tutorial with Gradle as well.  Here, we'll learn how to structure your directories for both the client and server so that Gradle can properly build them, and what kind of build scripts gradle will need.
+
+Before starting these tutorials, you will need to install the Jenjin to the local .m2 repository.  This can be accomplished easily by opening a command terminal, navigating to the Jenjin project root, and running the following command:
+
+```shell
+./gradlew install -x test 
+```
+
+### Gradle Wrapper
+
+Gradle has a self-contained wrapper, which can be found in the Jenjin project root directory.  The files you will need are "gradlew", "gradlew.bat", and the "gradle" directory.  Simply copy these from the Jenjin project root into your project root.
+
+### Directory Structure
+In order for Gradle to properly discover and build source files, you must use the following directory structure.
+
+| _Project Root_  
+|--build.gradle  
+|--settings.gradle  
+|--chatServer/  
+|----build.gradle  
+|----src/  
+|------main/  
+|--------java/  
+|--------resources/  
+|--chatClient  
+|----build.gradle  
+|----src/  
+|------main/  
+|--------java/  
+|--------resources/  
+
+Your source files will go in the "java" directory, and your XML files (which we'll discuss later) will go in the "resources" directory for the project in which they'll be used.
+
+### build.gradle
+You'll need to create a file called build.gradle in the project root.  In it, place the following code:
+
+```gradle
+allprojects {
+    group = 'com.jenjinstudios'
+    version = '1.0'
+}
+
+subprojects {
+    apply plugin: 'maven'
+    apply plugin: 'java'
+    sourceCompatibility = 7
+    targetCompatibility = 7
+
+    repositories {
+        mavenLocal()
+
+        mavenRepo url: "http://repo.maven.apache.org/maven2"
+    }
+}
+```
+
+### settings.gradle
+Along with the build.gradle file, you'll need a settings.gradle file in the project root directory.  In this file, place the following code:
+
+```gradle
+rootProject.name = 'Jenjin Chat Tutorial'
+include ':chatClient', ':chatServer'
+
+project(':chatServer').projectDir = "$rootDir/chatServer" as File
+project(':chatClient').projectDir = "$rootDir/chatClient" as File
+```
+### Building
+If you've properly copied over the gradle wrapper, build your project is as easy as opening a command terminal, navigating to the project root directory, and running the following command:
+
+```shell
+./gradlew build jar 
+```
+
+This will compile and package your projects.  The jar file will be located in the "build/libs/" directory under each project.  Once you've created the proper build.gradle files, you should be able to simply run these jar files and see your program in action!
+
+## Client
+### Build Script
+### Messages
+### ChatClient
+### GUI
+#### ChatClientFrame
+#### MessagePanel
+#### MessageInputPanel
+## Server
+### Build Script
+### ExecutableMessages
+#### ExecutableChatMessage
+#### ExecutableChatUsername
+### ChatClientHandler
+### Driver

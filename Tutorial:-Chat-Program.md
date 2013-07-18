@@ -56,20 +56,25 @@ Your source files will go in the "java" directory, and your XML files (which we'
 You'll need to create a file called build.gradle in the project root.  In it, place the following code:
 
 ```gradle
+// This is all necessary boilerplate code, don't worry about it overmuch.
 allprojects {
-    group = 'com.jenjinstudios'
+    // Specifies the group and version for all projects.
+    group = 'jenjin.tutorials'
     version = '1.0'
 }
 
 subprojects {
+    // Allow subprojects to use maven repositories.
     apply plugin: 'maven'
+    // Subprojects will be built with Java 7
     apply plugin: 'java'
     sourceCompatibility = 7
     targetCompatibility = 7
 
     repositories {
+        // Enable use of the local maven repository.
         mavenLocal()
-
+        // Enable use of the Maven central repository.
         mavenRepo url: "http://repo.maven.apache.org/maven2"
     }
 }
@@ -79,9 +84,11 @@ subprojects {
 Along with the build.gradle file, you'll need a settings.gradle file in the project root directory.  In this file, place the following code:
 
 ```gradle
-rootProject.name = 'Jenjin Chat Tutorial'
+// Name each project
+rootProject.name = 'Jenjin_Chat_Tutorial'
 include ':chatClient', ':chatServer'
 
+// Specify the location of each project.
 project(':chatServer').projectDir = "$rootDir/chatServer" as File
 project(':chatClient').projectDir = "$rootDir/chatClient" as File
 ```

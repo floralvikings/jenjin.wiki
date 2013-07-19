@@ -102,8 +102,32 @@ If you've properly copied over the gradle wrapper, build your project is as easy
 This will compile and package your projects.  The jar file will be located in the "build/libs/" directory under each project.  Once you've created the proper build.gradle files, you should be able to simply run these jar files and see your program in action!
 
 ## Client
+Our first piece of real programming will be the client.  We'll break it into four major chunk: The build script, the Messages.xml file, the ChatClient class, and the GUI.
+
 ### Build Script
+First, to set up the project's dependencies and resource packaging, we'll need to create a build.gradle file in the ```chatClient``` directory under the Project Root.  Once you've created the file, add the following code to it:
+
+```gradle
+description = 'Jenjin Chat Program tutorial client.'
+
+
+dependencies {
+    compile project(':jgcf')
+}
+```
+
+This is all we'll need in this file for now; we'll be adding more to it later, when we're getting ready to build the final version of the Chat Client.
+
 ### Messages
+Next, we need to establish what types of messages will be passed between the Client and Server.  This is done by creating an XML file called Messages.xml, and placing it in the same directory as the built project.  Before we discuss the specifics of how this file is created, let's define what kind of messages we will need:
+
+1. A message from the **Client** to the **Server** specifying a username.
+	* When a user connects to the sever, they will be prompted to enter a username.  This message will handle sending that to the server.  Remember, there's no form of authentication in this program, so no password or other information is needed.
+2. Chat messages sent from the **Client** to the **Server**
+	* These will be called Chat Messages.  Each Chat Message will contain a string with the user's input.  The Server already knows the Client's username, so there's no need to send that.
+3. Broadcast messages sent from the **Server** to each **Client**.
+	* The Server will rebroadcast messages that it receives from clients, with the client's username attached so that other clients know who sent what message.
+
 ### ChatClient
 ### GUI
 #### ChatClientFrame

@@ -21,6 +21,8 @@ These tutorials are all built and run using Java 7, so you'll need to upgrade if
 
 Since the Jenjin uses Gradle, we'll build this tutorial with Gradle as well.  Here, we'll learn how to structure your directories for both the client and server so that Gradle can properly build them, and what kind of build scripts gradle will need.
 
+I recommend using IntelliJIDEA, because it has both git and Gradle integration, allowing you to clone the Jenjin, and import Gradle projects.
+
 Before starting these tutorials, you will need to install the Jenjin to the local .m2 repository.  This can be accomplished easily by opening a command terminal, navigating to the Jenjin project root, and running the following command:
 
 ```shell
